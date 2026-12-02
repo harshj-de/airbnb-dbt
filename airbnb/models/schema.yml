@@ -45,6 +45,7 @@ models:
           - unique
 
   - name: dim_hosts_cleansed
+    latest_version: 1
     description: Cleansed table of Airbnb hosts. NULL names replaced with 'Anonymous'.
     config:
       contract:
@@ -77,6 +78,22 @@ models:
 
       - name: created_at
         data_type: timestamp
+    versions:
+      - v: 1
+        defined_in: dim_hosts_cleansed
+        config:
+          alias: dim_hosts_cleansed
+      - v: 2
+        columns:
+          - include: all
+            exclude: [host_name]
+          - name: host_name
+            description: Name of the host. Set to 'N/A' if not available.
+            data_type: string
+            constraints:
+              - type: not_null
+            data_tests:
+              - not_null
 
 
   - name: dim_listings_cleansed
