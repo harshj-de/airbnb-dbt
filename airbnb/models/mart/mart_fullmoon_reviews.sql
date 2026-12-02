@@ -1,4 +1,4 @@
-{{ config(materialized = 'table') }}
+{{ config(materialized = 'table', tags=['fact']) }}
 
 WITH fct_reviews AS (
     SELECT * FROM {{ ref('fct_reviews') }}

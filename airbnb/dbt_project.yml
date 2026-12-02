@@ -40,6 +40,8 @@ models:
       +materialized: table
     src:
       +materialized: ephemeral
+    fct:
+      +tags: ['fact']
       
 asset-paths: ["assets"]
 
