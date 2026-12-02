@@ -2,7 +2,7 @@ WITH listing AS (
     SELECT * FROM {{ref('dim_listings_cleansed')}}
 ),
 host AS (
-    SELECT * FROM {{ref('dim_hosts_cleansed', v=1)}}
+    SELECT * FROM {{ref('dim_hosts_cleansed', v=2)}}
 )
 SELECT
     l.listing_id,

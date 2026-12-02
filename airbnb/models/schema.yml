@@ -45,7 +45,7 @@ models:
           - unique
 
   - name: dim_hosts_cleansed
-    latest_version: 1
+    latest_version: 2
     description: Cleansed table of Airbnb hosts. NULL names replaced with 'Anonymous'.
     config:
       contract:
@@ -81,6 +81,7 @@ models:
     versions:
       - v: 1
         defined_in: dim_hosts_cleansed
+        deprecation_date: 2030-01-01
         config:
           alias: dim_hosts_cleansed
       - v: 2
