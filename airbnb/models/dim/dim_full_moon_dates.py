@@ -8,7 +8,7 @@ def is_holiday(date_value):
 
 
 def model(dbt, session):
-    dbt.config(materialized="table", packages=["holidays", "pandas", "pyarrow"])
+    dbt.config(materialized="table", packages=["holidays", "pandas", "pyarrow"], enabled=False)
 
     full_moon_df = dbt.ref("seed_full_moon_dates").to_pandas()
 
