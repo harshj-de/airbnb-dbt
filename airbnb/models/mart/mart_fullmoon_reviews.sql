@@ -1,4 +1,11 @@
-{{ config(materialized = 'table', tags=['fact']) }}
+{{ config(
+    materialized = 'incremental',
+    incremental_strategy = 'microbatch',
+    event_time = 'review_date',
+    begin = '2009-06-20',
+    batch_size = 'year',
+    tags = ['fact']
+) }}
 
 WITH fct_reviews AS (
     SELECT * FROM {{ ref('fct_reviews') }}
