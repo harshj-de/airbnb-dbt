@@ -24,10 +24,25 @@ models:
 
   - name: fct_reviews
     columns:
+      - name: listing_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_listings_cleansed')
+                field: listing_id
+      - name: review_text
+        data_tests:
+          - not_null
+      - name: review_sentiment
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['positive', 'neutral', 'negative']
       - name: review_id
         data_tests:
-          - unique
           - not_null
+          - unique
 
   - name: dim_hosts_cleansed
     description: Cleansed table of Airbnb hosts. NULL names replaced with 'Anonymous'.
