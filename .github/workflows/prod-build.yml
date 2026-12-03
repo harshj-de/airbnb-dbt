@@ -1,0 +1,36 @@
+name: prod-build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: prod-build
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      DBT_ENV_SECRET_SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+      DBT_ENV_NAME: prod
+      DBT_PROFILES_DIR: ${{ github.workspace }}/airbnb/_prod_profiles
+    defaults:
+      run:
+        working-directory: airbnb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install dbt
+        run: uv sync
+        working-directory: .
+      - name: Install dbt packages
+        run: uv run dbt deps
+      - name: Build production
+        run: uv run dbt build --target prod
+      - name: Save production manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: prod-manifest
+          path: airbnb/target/manifest.json

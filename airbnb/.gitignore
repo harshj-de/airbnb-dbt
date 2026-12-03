@@ -4,3 +4,4 @@ dbt_packages/
 logs/
 .env
 _prod_profiles/.user.yml
+target-prod/

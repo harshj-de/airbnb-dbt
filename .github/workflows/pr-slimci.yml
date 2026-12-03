@@ -1,0 +1,38 @@
+name: pr-slimci
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  slim-ci:
+    runs-on: ubuntu-latest
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      DBT_ENV_SECRET_SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+      DBT_ENV_NAME: PR_${{ github.event.pull_request.number }}
+      DBT_PROFILES_DIR: ${{ github.workspace }}/airbnb/_prod_profiles
+    defaults:
+      run:
+        working-directory: airbnb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install dbt
+        run: uv sync
+        working-directory: .
+      - name: Install dbt packages
+        run: uv run dbt deps
+      - name: Download production manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_ID=$(gh run list --repo ${{ github.repository }} --workflow prod-build.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          gh run download "$RUN_ID" --repo ${{ github.repository }} --name prod-manifest --dir target-prod
+      - name: Slim CI build
+        run: uv run dbt build --select state:modified+ --state target-prod --defer
