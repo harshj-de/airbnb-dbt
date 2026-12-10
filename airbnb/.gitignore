@@ -5,3 +5,4 @@ logs/
 .env
 _prod_profiles/.user.yml
 target-prod/
+dbt_internal_packages/
