@@ -1,0 +1,117 @@
+Running with dbt=1.12.6
+Registered adapter: snowflake=1.12.3
+Found 11 models, 1 analysis, 31 data tests, 1 operation, 2 snapshots, 1 seed, 3 sources, 1 exposure, 1011 macros, 1 unit test
+
+Concurrency: 4 threads (target='dev')
+
+1 of 1 START hook: airbnb.on-run-start.0 ....................................... [RUN]
+1 of 1 OK hook: airbnb.on-run-start.0 .......................................... [[32mOK[0m in 0.62s]
+
+1 of 44 START seed file DEV.seed_full_moon_dates ............................... [RUN]
+2 of 44 START snapshot DEV.scd_raw_hosts ....................................... [RUN]
+3 of 44 START test dbt_expectations_source_expect_column_distinct_count_to_equal_airbnb_listings_room_type__4  [RUN]
+4 of 44 START test dbt_expectations_source_expect_column_values_to_match_regex_airbnb_listings_price___0_9_0_9_  [RUN]
+3 of 44 PASS dbt_expectations_source_expect_column_distinct_count_to_equal_airbnb_listings_room_type__4  [[32mPASS[0m in 1.32s]
+5 of 44 START sql table model DEV.dim_hosts_cleansed ........................... [RUN]
+4 of 44 PASS dbt_expectations_source_expect_column_values_to_match_regex_airbnb_listings_price___0_9_0_9_  [[32mPASS[0m in 1.38s]
+6 of 44 START sql table model DEV.dim_hosts_cleansed_v2 ........................ [RUN]
+1 of 44 OK loaded seed file DEV.seed_full_moon_dates ........................... [[32mINSERT 272[0m in 1.55s]
+7 of 44 START sql incremental model DEV.fct_reviews ............................ [RUN]
+Loading AIRBNB.DEV.fct_reviews incrementally (all missing dates)
+6 of 44 OK created sql table model DEV.dim_hosts_cleansed_v2 ................... [[32mSUCCESS 14111[0m in 1.80s]
+8 of 44 START snapshot DEV.scd_raw_listings .................................... [RUN]
+5 of 44 OK created sql table model DEV.dim_hosts_cleansed ...................... [[32mSUCCESS 14111[0m in 2.12s]
+9 of 44 START test accepted_values_dim_hosts_cleansed_v2_is_superhost__t__f .... [RUN]
+7 of 44 OK created sql incremental model DEV.fct_reviews ....................... [[32mSUCCESS 0[0m in 2.37s]
+10 of 44 START test not_null_dim_hosts_cleansed_v2_host_id ..................... [RUN]
+2 of 44 OK snapshotted DEV.scd_raw_hosts ....................................... [[32mSUCCESS 0[0m in 4.31s]
+11 of 44 START test not_null_dim_hosts_cleansed_v2_host_name ................... [RUN]
+9 of 44 PASS accepted_values_dim_hosts_cleansed_v2_is_superhost__t__f .......... [[32mPASS[0m in 0.86s]
+12 of 44 START test unique_dim_hosts_cleansed_v2_host_id ....................... [RUN]
+10 of 44 PASS not_null_dim_hosts_cleansed_v2_host_id ........................... [[32mPASS[0m in 0.76s]
+13 of 44 START sql view model DEV.dim_listings_cleansed ........................ [RUN]
+12 of 44 PASS unique_dim_hosts_cleansed_v2_host_id ............................. [[32mPASS[0m in 0.73s]
+11 of 44 PASS not_null_dim_hosts_cleansed_v2_host_name ......................... [[32mPASS[0m in 0.84s]
+15 of 44 START test not_null_dim_hosts_cleansed_v1_host_id ..................... [RUN]
+14 of 44 START test accepted_values_dim_hosts_cleansed_v1_is_superhost__t__f ... [RUN]
+13 of 44 OK created sql view model DEV.dim_listings_cleansed ................... [[32mSUCCESS 1[0m in 0.98s]
+16 of 44 START test not_null_dim_hosts_cleansed_v1_host_name ................... [RUN]
+15 of 44 PASS not_null_dim_hosts_cleansed_v1_host_id ........................... [[32mPASS[0m in 0.80s]
+17 of 44 START test unique_dim_hosts_cleansed_v1_host_id ....................... [RUN]
+14 of 44 PASS accepted_values_dim_hosts_cleansed_v1_is_superhost__t__f ......... [[32mPASS[0m in 0.84s]
+18 of 44 START test accepted_values_fct_reviews_review_sentiment__positive__neutral__negative  [RUN]
+16 of 44 PASS not_null_dim_hosts_cleansed_v1_host_name ......................... [[32mPASS[0m in 0.81s]
+19 of 44 START test not_null_fct_reviews_listing_id ............................ [RUN]
+8 of 44 OK snapshotted DEV.scd_raw_listings .................................... [[32mSUCCESS 0[0m in 3.41s]
+20 of 44 START test not_null_fct_reviews_review_id ............................. [RUN]
+17 of 44 PASS unique_dim_hosts_cleansed_v1_host_id ............................. [[32mPASS[0m in 1.10s]
+21 of 44 START test not_null_fct_reviews_review_text ........................... [RUN]
+18 of 44 PASS accepted_values_fct_reviews_review_sentiment__positive__neutral__negative  [[32mPASS[0m in 1.18s]
+22 of 44 START test unique_fct_reviews_review_id ............................... [RUN]
+19 of 44 PASS not_null_fct_reviews_listing_id .................................. [[32mPASS[0m in 0.97s]
+23 of 44 START test accepted_values_dim_listings_cleansed_room_type__Entire_home_apt__Private_room__Shared_room__Hotel_room  [RUN]
+20 of 44 PASS not_null_fct_reviews_review_id ................................... [[32mPASS[0m in 1.15s]
+24 of 44 START test consistent_created_at ...................................... [RUN]
+21 of 44 PASS not_null_fct_reviews_review_text ................................. [[32mPASS[0m in 1.08s]
+25 of 44 START test dim_listings_minimum_nights ................................ [RUN]
+22 of 44 PASS unique_fct_reviews_review_id ..................................... [[32mPASS[0m in 1.18s]
+26 of 44 START test minimum_row_count_dim_listings_cleansed_1000 ............... [RUN]
+23 of 44 PASS accepted_values_dim_listings_cleansed_room_type__Entire_home_apt__Private_room__Shared_room__Hotel_room  [[32mPASS[0m in 1.07s]
+27 of 44 START test not_null_dim_listings_cleansed_host_id ..................... [RUN]
+24 of 44 PASS consistent_created_at ............................................ [[32mPASS[0m in 1.01s]
+28 of 44 START test not_null_dim_listings_cleansed_listing_id .................. [RUN]
+25 of 44 PASS dim_listings_minimum_nights ...................................... [[32mPASS[0m in 0.86s]
+29 of 44 START test not_null_dim_listings_cleansed_listing_name ................ [RUN]
+26 of 44 PASS minimum_row_count_dim_listings_cleansed_1000 ..................... [[32mPASS[0m in 0.92s]
+30 of 44 START test positive_values_dim_listings_cleansed_minimum_nights ....... [RUN]
+28 of 44 PASS not_null_dim_listings_cleansed_listing_id ........................ [[32mPASS[0m in 0.72s]
+31 of 44 START test positive_values_dim_listings_cleansed_price ................ [RUN]
+29 of 44 PASS not_null_dim_listings_cleansed_listing_name ...................... [[32mPASS[0m in 0.96s]
+32 of 44 START test relationships_dim_listings_cleansed_host_id__host_id__ref_dim_hosts_cleansed_  [RUN]
+30 of 44 PASS positive_values_dim_listings_cleansed_minimum_nights ............. [[32mPASS[0m in 0.95s]
+33 of 44 START test relationships_fct_reviews_listing_id__listing_id__ref_dim_listings_cleansed_  [RUN]
+31 of 44 PASS positive_values_dim_listings_cleansed_price ...................... [[32mPASS[0m in 0.81s]
+27 of 44 PASS not_null_dim_listings_cleansed_host_id ........................... [[32mPASS[0m in 1.88s]
+34 of 44 START test unique_dim_listings_cleansed_listing_id .................... [RUN]
+35 of 44 START python table model DEV.fct_reviews_sentiment_score .............. [RUN]
+32 of 44 PASS relationships_dim_listings_cleansed_host_id__host_id__ref_dim_hosts_cleansed_  [[32mPASS[0m in 0.96s]
+36 of 44 START unit_test mart_fullmoon_reviews::unittest_fullmoon_matcher ...... [RUN]
+33 of 44 PASS relationships_fct_reviews_listing_id__listing_id__ref_dim_listings_cleansed_  [[32mPASS[0m in 0.96s]
+34 of 44 PASS unique_dim_listings_cleansed_listing_id .......................... [[32mPASS[0m in 0.87s]
+37 of 44 START sql table model DEV.dim_listings_w_hosts ........................ [RUN]
+38 of 44 START python table model DEV.dim_long_term_listings ................... [RUN]
+36 of 44 PASS mart_fullmoon_reviews::unittest_fullmoon_matcher ................. [[32mPASS[0m in 1.31s]
+39 of 44 START sql microbatch model DEV_MART.mart_fullmoon_reviews ............. [RUN]
+Batch 1 of 2 START batch 2025 of DEV_MART.mart_fullmoon_reviews ...................... [RUN]
+37 of 44 OK created sql table model DEV.dim_listings_w_hosts ................... [[32mSUCCESS 17499[0m in 1.14s]
+40 of 44 START test dbt_expectations_expect_column_max_to_be_between_dim_listings_w_hosts_price_usd__5000  [RUN]
+40 of 44 WARN 1 dbt_expectations_expect_column_max_to_be_between_dim_listings_w_hosts_price_usd__5000  [[33mWARN 1[0m in 0.96s]
+41 of 44 START test dbt_expectations_expect_column_quantile_values_to_be_between_dim_listings_w_hosts_price_usd__500__50__0_99  [RUN]
+Batch 1 of 2 OK created batch 2025 of DEV_MART.mart_fullmoon_reviews ................. [[32mSUCCESS 0[0m in 2.03s]
+Batch 2 of 2 START batch 2026 of DEV_MART.mart_fullmoon_reviews ...................... [RUN]
+41 of 44 PASS dbt_expectations_expect_column_quantile_values_to_be_between_dim_listings_w_hosts_price_usd__500__50__0_99  [[32mPASS[0m in 0.96s]
+42 of 44 START test dbt_expectations_expect_column_values_to_be_of_type_dim_listings_w_hosts_price_usd__number  [RUN]
+42 of 44 PASS dbt_expectations_expect_column_values_to_be_of_type_dim_listings_w_hosts_price_usd__number  [[32mPASS[0m in 1.29s]
+43 of 44 START test dbt_expectations_expect_table_row_count_to_equal_other_table_dim_listings_w_hosts_source_airbnb_listings_  [RUN]
+Batch 2 of 2 OK created batch 2026 of DEV_MART.mart_fullmoon_reviews ................. [[32mSUCCESS 0[0m in 2.41s]
+39 of 44 OK created sql microbatch model DEV_MART.mart_fullmoon_reviews ........ [[32mSUCCESS[0m in 4.53s]
+43 of 44 PASS dbt_expectations_expect_table_row_count_to_equal_other_table_dim_listings_w_hosts_source_airbnb_listings_  [[32mPASS[0m in 1.01s]
+44 of 44 NO-OP exposure executive_dashboard .................................... [[33mNO-OP[0m in 0.00s]
+38 of 44 OK created python table model DEV.dim_long_term_listings .............. [[32mSUCCESS 1[0m in 7.94s]
+35 of 44 OK created python table model DEV.fct_reviews_sentiment_score ......... [[32mSUCCESS 1[0m in 135.01s]
+
+Finished running 1 exposure, 2 incremental models, 1 project hook, 1 seed, 2 snapshots, 5 table models, 31 data tests, 1 unit test, 1 view model in 0 hours 2 minutes and 30.01 seconds (150.01s).
+
+[33mCompleted with 1 warning:[0m
+
+[[33mWARNING[0m]: in test dbt_expectations_expect_column_max_to_be_between_dim_listings_w_hosts_price_usd__5000 (models/schema.yml)
+[[33mWARNING[0m]: Got 1 result, configured to warn if != 0
+
+  compiled code at /workspaces/airbnb-dbt/airbnb/target/airbnb_dbt_assets-348f915-65083f0/compiled/airbnb/models/schema.yml/dbt_expectations_expect_column_76e93b1ce2478a10ff916ae111577396.sql
+
+  See test failures:
+  -------------------------------------------------------------------------------------------------------
+  select * from AIRBNB.DEV__TEST_FAILURES.dbt_expectations_expect_column_76e93b1ce2478a10ff916ae111577396
+  -------------------------------------------------------------------------------------------------------
+
+Done. PASS=43 WARN=1 ERROR=0 SKIP=0 NO-OP=1 REUSED=0 TOTAL=45
